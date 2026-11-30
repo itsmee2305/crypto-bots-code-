@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.tests;
 
+import org.firstinspires.ftc.teamcode.subsystems.MecanumKinematics;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -17,6 +18,7 @@ public final class MecanumDriveTest extends OpMode {
     };
     private final DcMotorEx[] motors = new DcMotorEx[NAMES.length];
     private final int[] startingTicks = new int[NAMES.length];
+    private final double[] powers = new double[4];
     private final int[] signs = {1, 1, 1, 1};
     private int selected;
     private boolean mixed;
@@ -55,17 +57,13 @@ public final class MecanumDriveTest extends OpMode {
         double forward = deadband(-gamepad1.left_stick_y);
         double strafe = deadband(gamepad1.left_stick_x);
         double turn = deadband(gamepad1.right_stick_x);
-        double[] powers = {
-            forward + strafe + turn, forward - strafe - turn,
-            forward - strafe + turn, forward + strafe - turn
-        };
-        double scale = Math.max(1, Math.abs(forward) + Math.abs(strafe) + Math.abs(turn));
+        MecanumKinematics.mix(forward, strafe, turn, powers);
         telemetry.addData("Mode", mixed ? "Mecanum" : "Single wheel");
         telemetry.addLine("Release RB to stop. Y changes mode while stopped.");
         telemetry.addLine(mixed ? "Hold RB: left stick drive/strafe, right stick turn"
                 : "D-pad L/R selects; X flips sign; hold RB + left stick Y to test");
         for (int i = 0; i < motors.length; i++) {
-            double request = mixed ? powers[i] / scale : (i == selected ? forward : 0);
+            double request = mixed ? powers[i] : (i == selected ? forward : 0);
             double power = held && enabledAfterRelease ? TEST_POWER * signs[i] * request : 0;
             motors[i].setPower(power);
             telemetry.addData(NAMES[i], "%s sign %+d  power %+.2f  ticks %+d",
