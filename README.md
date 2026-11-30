@@ -2,6 +2,8 @@
 
 FTC TeamCode for the Austin GEMS League, 2026–2027. The competition robot uses a mecanum drive, a fixed hood on a rotating turret, and a turret-mounted webcam. The December 12 build target is one-gamepad HIVE scoring, same-side FLOWER collection and a timed return to park.
 
+**When the parts arrive, start with the [full commissioning guide](doc/commissioning.md).** It covers Hub names and ports, the first hardware check, and the measurements to enter before running TeleOp and Autonomous.
+
 ## Open, build and deploy
 
 Open this repository’s root folder in Android Studio. On the team Mac it is `~/Documents/FTC/crypto-bots-code-`. Select **TeamCode** in the run configuration. In the Android view expand **TeamCode → java → org.firstinspires.ftc.teamcode**. The separate **FtcRobotController** module supplies FIRST’s SDK and examples.
