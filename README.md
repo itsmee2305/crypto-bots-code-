@@ -2,7 +2,11 @@
 
 FTC TeamCode for the Austin GEMS League, 2026–2027. The competition robot uses a mecanum drive, a fixed hood on a rotating turret, and a turret-mounted webcam. The December 12 build target is one-gamepad HIVE scoring, same-side FLOWER collection and a timed return to park.
 
-**When the parts arrive, start with the [full commissioning guide](doc/commissioning.md).** It covers Hub names and ports, the first hardware check, and the measurements to enter before running TeleOp and Autonomous.
+## Start here when the parts arrive
+
+1. **Print the [five-page pit checklist](doc/pit-checklist.pdf)** on US Letter. Record the actual hub and port for each device on page 1. Use pages 2–4 for calibration and TeleOp, and print one copy of page 5 for each autonomous route you test.
+2. **Follow the [commissioning guide](doc/commissioning.md)** at the robot. Begin with **Crypto Bots - Hardware Check** on the Driver Station and press **INIT**.
+3. **Open the [file-by-file code guide](doc/code-guide.md)** to find where each measurement goes in Android Studio, how the match programs use it, and which test exercises it.
 
 ## Open, build and deploy
 

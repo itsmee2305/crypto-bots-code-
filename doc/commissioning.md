@@ -2,6 +2,8 @@
 
 **First OpMode: Crypto Bots - Hardware Check. Press INIT and read all 11 rows.** Once the names match, test the wheels with the robot on blocks. Start with empty mechanisms and use one operator on the gamepad and one person watching the robot.
 
+Bring the [printable pit checklist](pit-checklist.pdf) to the field. Use the [file-by-file code guide](code-guide.md) to find each setting, subsystem and test in Android Studio.
+
 ## 1. Trace and name the hardware
 
 With robot power off, trace each wire from its device to the **actual hub and printed port number**. Write both in the last column. Identify front from the POLLEN intake end, then left/right from the robot's perspective facing forward. Label the two turret servo leads as a permanent pair. Connect the five reported motor encoders to the matching numbered encoder port on the same hub as each motor's power lead. Those encoders are read through their motors. All four servo entries expect positional operation. Set the two goBILDA dual-mode turret servos to positional mode. Verify the ramp and blocker servo models support positional operation and set their mode if programmable.
